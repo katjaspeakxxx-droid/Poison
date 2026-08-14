@@ -1,0 +1,13 @@
+# Abhängigkeiten / Build
+node_modules/
+dist/
+
+# Betriebssystem
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+*.swp

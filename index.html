@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Giftpflanzen sortieren – 3D Lernspiel</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <!-- HUD -->
+  <header id="hud" class="hidden">
+    <div class="hud-left">
+      <span class="hud-label">Pflanze</span>
+      <span id="progress" class="hud-value">0 / 0</span>
+    </div>
+    <div class="hud-bar"><div id="progress-bar"></div></div>
+    <div class="hud-right">
+      <span class="pill pill-good">✔ <span id="score-right">0</span></span>
+      <span class="pill pill-bad">✘ <span id="score-wrong">0</span></span>
+      <button id="btn-sound" class="icon-btn" title="Ton an/aus" aria-label="Ton an/aus">🔊</button>
+    </div>
+  </header>
+
+  <!-- Hinweiszeile unten -->
+  <div id="hint" class="hidden">
+    Karte mit der Maus in den richtigen Korb ziehen · oder <kbd>←</kbd> giftig / <kbd>→</kbd> ungiftig
+  </div>
+
+  <!-- Feedback-Toast -->
+  <div id="toast"></div>
+
+  <!-- Ladebildschirm -->
+  <div id="loading" class="overlay">
+    <div class="panel">
+      <div class="spinner"></div>
+      <p id="loading-text">Szene wird geladen …</p>
+    </div>
+  </div>
+
+  <!-- Startbildschirm -->
+  <div id="start" class="overlay hidden">
+    <div class="panel">
+      <h1>Giftpflanzen&nbsp;sortieren</h1>
+      <p class="sub">Welche Pflanzen sind für Pferde giftig – und welche nicht?</p>
+      <ul class="rules">
+        <li>Auf dem Tisch stehen zwei Körbe: <b class="c-bad">GIFTIG</b> und <b class="c-good">UNGIFTIG</b>.</li>
+        <li>Zieh jede Pflanzenkarte in den passenden Korb.</li>
+        <li>Mit der rechten Maustaste / zwei Fingern drehst du die Kamera.</li>
+      </ul>
+      <button id="btn-start" class="primary">Spiel starten</button>
+    </div>
+  </div>
+
+  <!-- Endbildschirm -->
+  <div id="result" class="overlay hidden">
+    <div class="panel">
+      <h1>Geschafft!</h1>
+      <p id="result-score" class="score-line"></p>
+      <div id="result-wrong"></div>
+      <button id="btn-again" class="primary">Noch einmal spielen</button>
+    </div>
+  </div>
+
+  <!-- Fehlermeldung -->
+  <div id="error" class="overlay hidden">
+    <div class="panel">
+      <h1>Ups …</h1>
+      <p id="error-text"></p>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
